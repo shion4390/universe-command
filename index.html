@@ -34,6 +34,12 @@ body[data-view="cosmos"] .top h1,body[data-view="composition"] .top h1,body[data
 .field-view .btn:not(.secondary){background:var(--field-soft);border-color:var(--field);color:#f4f0e6}
 body[data-view="art"] .field-view .hero{background:linear-gradient(125deg,#40341b,#171713 75%)}
 /* 2027 COMMAND SYSTEM */
+.nav-group{margin:8px 0 14px;border:1px solid #38284f;border-radius:12px;background:#110d1b;overflow:hidden}
+.nav-group summary{list-style:none;cursor:pointer;padding:12px 14px;color:#cbb8e7;font-size:11px;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;justify-content:space-between}
+.nav-group summary::-webkit-details-marker{display:none}.nav-group summary:after{content:'＋';color:#a58bff;font-size:14px}.nav-group[open] summary:after{content:'−'}
+.nav-group .nav{padding:0 8px 8px}.nav-group .nav button{padding:9px 10px;font-size:11px}
+.side>.nav{margin-bottom:12px}.side .navlabel{margin-top:16px;margin-bottom:7px}
+
 .side{background:#0b0815f2;border-right-color:#332347}.logo{border-color:#b99aff;color:#d6baff;box-shadow:0 0 24px #a58bff33}
 .nav button:hover,.nav button.active{background:#211832;border-color:#6d4b91;color:#d6baff}
 .hero{border-color:#594078;background:linear-gradient(115deg,#211633ed,#151022e8 58%,#2b1c40dd),url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1400&q=80') center/cover}
@@ -54,20 +60,34 @@ body[data-view="art"] .field-view .hero{background:linear-gradient(125deg,#40341
 <div class="shell">
 <aside class="side">
  <div class="brand"><div class="logo">✦</div><div><b>UNIVERSE COMMAND</b><small>PERSONAL RESEARCH OS · V3.0</small></div></div>
- <div class="navlabel">MISSION CONTROL · 2027</div><nav class="nav" id="nav2027"><button data-view="goals"><span>✦</span>年間目標</button><button data-view="creations"><span>✎</span>創作アーカイブ</button><button data-view="memories"><span>▧</span>思い出</button><button data-view="finance"><span>¥</span>貯金・お金</button><button data-view="daily"><span>◷</span>日々の記録</button></nav><div class="navlabel">LEARNING & RESEARCH</div>
+ <div class="navlabel">メインメニュー</div>
  <nav class="nav" id="nav">
-  <button class="active" data-view="home"><span>⌂</span>ダッシュボード</button>
-  <button data-view="academy"><span>⌘</span>学習室</button>
-  <button data-view="learning"><span>▤</span>学習記録</button>
-  <button data-view="calendar"><span>▦</span>週間カレンダー</button>
-  <button data-view="notes"><span>✎</span>研究ノート</button>
-  <button data-view="themes"><span>◎</span>研究テーマ</button>
-  <button data-view="tests"><span>◇</span>試験・成績</button>
-  <button data-view="news"><span>✦</span>ニュースセンター</button>
-  <button data-view="discoveries"><span>✧</span>ニュース・発見</button>
-  <button data-view="analytics"><span>⌁</span>学習グラフ</button>
-  <button data-view="settings"><span>⚙</span>システム設定</button>
+  <button class="active" data-view="home"><span>⌂</span>ホーム</button>
  </nav>
+ <div class="navlabel">2027年の管理</div>
+ <nav class="nav">
+  <button data-view="goals"><span>✦</span>年間目標</button>
+  <button data-view="creations"><span>✎</span>作品・創作</button>
+  <button data-view="memories"><span>▧</span>思い出</button>
+  <button data-view="finance"><span>¥</span>貯金・お金</button>
+  <button data-view="daily"><span>◷</span>日々の記録</button>
+ </nav>
+ <details class="nav-group" open>
+  <summary>学習・研究メニュー</summary>
+  <nav class="nav">
+   <button data-view="academy"><span>⌘</span>学習ホーム</button>
+   <button data-view="learning"><span>▤</span>学習記録</button>
+   <button data-view="calendar"><span>▦</span>週間カレンダー</button>
+   <button data-view="notes"><span>✎</span>研究ノート</button>
+   <button data-view="themes"><span>◎</span>研究テーマ</button>
+   <button data-view="tests"><span>◇</span>試験・成績</button>
+   <button data-view="news"><span>✦</span>ニュースセンター</button>
+   <button data-view="discoveries"><span>✧</span>ニュース・発見</button>
+   <button data-view="analytics"><span>⌁</span>学習グラフ</button>
+  </nav>
+ </details>
+ <div class="navlabel">設定</div>
+ <nav class="nav"><button data-view="settings"><span>⚙</span>アカウント・設定</button></nav>
  <div class="sidefoot">SYSTEM VERSION 3.0<br>RESPONSIVE UI<br>SUPABASE CLOUD SYNC<br>MISSION: UNDERSTAND THE UNIVERSE</div>
 </aside>
 <main class="main">
@@ -258,7 +278,7 @@ function closeModal(id){document.getElementById(id).classList.remove('open')}
 function formObj(f){return Object.fromEntries(new FormData(f).entries())}
 function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===v));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));document.body.dataset.view=v;document.getElementById('pageTitle').textContent=({home:'2027 総合司令部',goals:'年間目標',creations:'創作アーカイブ',memories:'思い出アーカイブ',finance:'貯金・お金',daily:'日々の記録',academy:'学習室',cosmos:'宇宙物理学研究室',composition:'作曲スタジオ',art:'イラスト・アトリエ',english:'英語ラボ',news:'宇宙ニュースセンター',learning:'学習記録',calendar:'週間カレンダー',notes:'研究ノート',themes:'研究テーマ',tests:'試験・成績',discoveries:'宇宙ニュース・発見記録',analytics:'学習グラフ',settings:'システム設定'})[v];renderAll();window.scrollTo(0,0)}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-view]');if(b)showView(b.dataset.view)});
-document.getElementById('nav2027').addEventListener('click',e=>{let b=e.target.closest('button[data-view]');if(b)showView(b.dataset.view)});
+document.querySelectorAll('.side nav').forEach(n=>{if(n.id==='nav')return;n.addEventListener('click',e=>{let b=e.target.closest('button[data-view]');if(b)showView(b.dataset.view)})});
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 let editingStudyId=null;
 function editStudy(id){let x=data.studies.find(v=>String(v.id)===String(id));if(!x){toast('編集する学習記録が見つかりません');return}editingStudyId=x.id;let f=document.getElementById('studyForm');for(let k of ['date','minutes','subject','category','xp','title','memo','understanding','questions','nextStep']){if(f.elements[k])f.elements[k].value=x[k]??''}document.querySelector('#studyModal h3').textContent='学習記録を編集';let submit=f.querySelector('button[type=submit],button:not([type])');if(submit)submit.textContent='変更を保存';openModal('studyModal')}
